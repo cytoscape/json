@@ -495,7 +495,7 @@ public class CytoscapeJsVisualStyleSerializerTest extends AbstractJsonNetworkVie
 		assertEquals("rgb(0,0,255)", nodeCSS.get("color").asText());
 		assertEquals(calcOpacity(122), nodeCSS.get("text-opacity").asText());
 
-		assertEquals("roundrectangle", nodeCSS.get("shape").asText());
+		assertEquals("round-rectangle", nodeCSS.get("shape").asText());
 	}
 	
 	private void testEdgeDefaultsCommon(JsonNode edgeCSS) throws Exception {
