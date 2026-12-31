@@ -16,11 +16,12 @@
 		<maven-surefire-plugin.version>3.0.0-M3</maven-surefire-plugin.version>
 		<maven-bundle-plugin.version>5.1.2</maven-bundle-plugin.version>
 		<osgi.api.version>6.0.0</osgi.api.version>
+		<jackson.version>2.18.13</jackson.version> <!-- the version in the cytoscape-rest feature of gui-distribution -->
 	</properties>
 
 	<groupId>org.cytoscape</groupId>
 	<artifactId>json</artifactId>
-	<version>3.7.2</version>
+	<version>3.7.3</version>
 	<packaging>bundle</packaging>
 	<name>JSON Support</name>
 
@@ -112,7 +113,8 @@
 						<Bundle-Activator>${bundle.namespace}.internal.CyActivator</Bundle-Activator>
 						<Embed-Dependency>*;scope=!provided|test;groupId=!org.cytoscape|cytoscape-temp</Embed-Dependency>
 						<Embed-Transitive>true</Embed-Transitive>
-						<Import-Package>*;resolution:=optional</Import-Package>
+						<!-- Jackson comes from Cytoscape, the app can't work without it -->
+						<Import-Package>com.fasterxml.jackson.*,*;resolution:=optional</Import-Package>
 					</instructions>
 				</configuration>
 			</plugin>
@@ -175,30 +177,16 @@
 		<!-- 3rd party libraries -->
 
 		<dependency>
-			<groupId>javax.xml.bind</groupId>
-			<artifactId>jaxb-api</artifactId>
-			<version>2.3.0</version>
-		</dependency>
-		<dependency>
-			<groupId>com.sun.xml.bind</groupId>
-			<artifactId>jaxb-core</artifactId>
-			<version>2.3.0</version>
-		</dependency>
-		<dependency>
-			<groupId>com.sun.xml.bind</groupId>
-			<artifactId>jaxb-impl</artifactId>
-			<version>2.3.0</version>
-		</dependency>
-
-		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-core</artifactId>
-			<version>2.6.1</version>
+			<version>${jackson.version}</version>
+			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
-			<version>2.6.1</version>
+			<version>${jackson.version}</version>
+			<scope>provided</scope>
 		</dependency>
 
 		<!-- Testing -->

@@ -17,8 +17,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import javax.xml.bind.ValidationEvent;
-
 import org.cytoscape.application.CyVersion;
 import org.cytoscape.ding.customgraphics.CustomGraphicsManager;
 import org.cytoscape.io.internal.write.json.serializer.CytoscapeJsNetworkModule;
