@@ -36,6 +36,21 @@ public class ArrowShapeSerializer extends JsonSerializer<ArrowShape> {
 			jgen.writeString(ArrowShapeVisualProperty.NONE.getDisplayName().toLowerCase());
 		} else {
 			String shapeString = SHAPE_MAP.get(value);
+			// Cytoscape.js has no MIM arrows. The cleavage and branching glyphs
+			// mark the end of a line rather than point at the target, so they're
+			// written as no arrow. (Matched by name: the API this app builds
+			// against doesn't have them.)
+			if (shapeString == null && value.getSerializableString() != null) {
+				switch (value.getSerializableString()) {
+					case "MIM_CLEAVAGE":
+					case "MIM_BRANCHING_LEFT":
+					case "MIM_BRANCHING_RIGHT":
+						shapeString = "none";
+						break;
+					default:
+						break;
+				}
+			}
 			if(shapeString == null) {
 				shapeString = SHAPE_MAP.get(ArrowShapeVisualProperty.ARROW);
 			}
